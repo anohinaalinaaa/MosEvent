@@ -1,0 +1,19 @@
+test_attendance_rate (core.tests.test_metrics.MetricsTests.test_attendance_rate) ... ok
+test_clip (core.tests.test_metrics.MetricsTests.test_clip) ... ok
+test_conflict (core.tests.test_metrics.MetricsTests.test_conflict) ... ok
+test_coverage (core.tests.test_metrics.MetricsTests.test_coverage) ... ok
+test_disjoint (core.tests.test_metrics.MetricsTests.test_disjoint) ... ok
+test_duplicate (core.tests.test_metrics.MetricsTests.test_duplicate) ... ok
+test_incomplete (core.tests.test_metrics.MetricsTests.test_incomplete) ... ok
+test_invalid (core.tests.test_metrics.MetricsTests.test_invalid) ... ok
+test_merge_overlap (core.tests.test_metrics.MetricsTests.test_merge_overlap) ... ok
+test_naive (core.tests.test_metrics.MetricsTests.test_naive) ... ok
+test_normalize (core.tests.test_metrics.MetricsTests.test_normalize) ... ok
+test_presence (core.tests.test_metrics.MetricsTests.test_presence) ... ok
+test_threshold (core.tests.test_metrics.MetricsTests.test_threshold) ... ok
+test_fixture_over_http (core.tests.test_mock_http.MockHTTPTests.test_fixture_over_http) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.114s
+
+OK

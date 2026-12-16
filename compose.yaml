@@ -1,0 +1,36 @@
+name: mosevent-v2
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mosevent
+      POSTGRES_USER: mosevent
+      POSTGRES_PASSWORD: local-demo-only
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U mosevent']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mock-api:
+    image: python:3.12-slim
+    command: ["python","/data/server.py"]
+    volumes: ["./mock_api:/data:ro"]
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DB_HOST: db
+      MOCK_API_URL: http://mock-api:8090
+    depends_on:
+      db:
+        condition: service_healthy
+      mock-api:
+        condition: service_started
+  frontend:
+    build: ./frontend
+    ports: ['127.0.0.1:8081:80']
+    depends_on: [backend]
+volumes:
+  data:
